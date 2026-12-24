@@ -2,10 +2,11 @@
   "manifest_version": 3,
   "name": "Darkly - Dark mode for Google Docs, Sheets & Gmail",
   "short_name": "Darkly",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Opens Google Docs, Google Sheets and Gmail in dark mode, with adjustable darkness.",
   "permissions": [
-    "storage"
+    "storage",
+    "activeTab"
   ],
   "background": {
     "service_worker": "src/background.js"
@@ -36,12 +37,25 @@
       ],
       "js": [
         "src/shared/settings.js",
+        "src/shared/schedule.js",
         "src/content/darkly.js",
         "src/content/frame-bridge.js",
-        "src/content/dev-reload.js"
+        "src/content/dev-hooks.js"
       ],
       "run_at": "document_start",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "https://docs.google.com/document/*",
+        "https://docs.google.com/spreadsheets/*"
+      ],
+      "js": [
+        "src/content/canvas-images.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false,
+      "world": "MAIN"
     },
     {
       "matches": [
@@ -52,10 +66,11 @@
       ],
       "js": [
         "src/shared/settings.js",
+        "src/shared/schedule.js",
         "src/content/gmail-theme.js",
         "src/content/darkly.js",
         "src/content/frame-bridge.js",
-        "src/content/dev-reload.js"
+        "src/content/dev-hooks.js"
       ],
       "run_at": "document_start",
       "all_frames": false
