@@ -1,0 +1,12 @@
+@media screen {
+  html.darkly-restore-media :is(
+    img:not([src*="/googlematerialicons/"]):not([src*="/icons/material/"]),
+    video,
+    svg image,
+    [style*="googleusercontent.com"],
+    [style*="/productlogos/"],
+    [style*="/companion/icon_assets/"]
+  ) {
+    filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
+  }
+}

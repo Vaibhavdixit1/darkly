@@ -36,7 +36,8 @@
       ],
       "js": [
         "src/shared/settings.js",
-        "src/content/darkly.js"
+        "src/content/darkly.js",
+        "src/content/frame-bridge.js"
       ],
       "run_at": "document_start",
       "all_frames": false
@@ -51,10 +52,24 @@
       "js": [
         "src/shared/settings.js",
         "src/content/gmail-theme.js",
-        "src/content/darkly.js"
+        "src/content/darkly.js",
+        "src/content/frame-bridge.js"
       ],
       "run_at": "document_start",
       "all_frames": false
+    },
+    {
+      "matches": [
+        "https://*.google.com/*"
+      ],
+      "css": [
+        "src/content/frame-images.css"
+      ],
+      "js": [
+        "src/content/frame-images.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
     }
   ],
   "commands": {
