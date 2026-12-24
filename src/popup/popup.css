@@ -1,0 +1,265 @@
+:root {
+  --ink: #1b2130;
+  --ink-raised: #232a3c;
+  --track: #3a4360;
+  --moon: #ece8de;
+  --muted: #98a1b3;
+  --amber: #f2b84b;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  width: 300px;
+  margin: 0;
+  padding: 16px 16px 12px;
+  background: var(--ink);
+  color: var(--moon);
+  font: 13px/1.4 "Avenir Next", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.preview {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px;
+  border-radius: 12px;
+  background: var(--ink-raised);
+}
+
+.paper {
+  height: 92px;
+  padding: 9px;
+  border-radius: 5px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.ready .paper,
+.ready .photo {
+  transition: filter 180ms ease-out;
+}
+
+.paper.is-dark {
+  filter: invert(var(--level)) hue-rotate(180deg);
+}
+
+.keep-media .paper.is-dark .photo {
+  filter: invert(1) contrast(var(--restore)) hue-rotate(180deg);
+}
+
+.line {
+  display: block;
+  height: 4px;
+  margin-bottom: 5px;
+  border-radius: 2px;
+  background: #d3d8e0;
+}
+
+.line-heading {
+  width: 62%;
+  height: 6px;
+  background: #3c4350;
+}
+
+.line-short {
+  width: 70%;
+}
+
+.photo {
+  position: relative;
+  display: block;
+  height: 24px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  overflow: hidden;
+  background: linear-gradient(#7cc4ef, #fde2a6);
+}
+
+.sun {
+  position: absolute;
+  top: 5px;
+  left: 14px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #f59e2e;
+}
+
+.hill {
+  position: absolute;
+  right: -10px;
+  bottom: -14px;
+  left: -10px;
+  height: 24px;
+  border-radius: 50%;
+  background: #3f9c5c;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid #dfe3e9;
+  border-left: 1px solid #dfe3e9;
+}
+
+.cell {
+  height: 14px;
+  border-right: 1px solid #dfe3e9;
+  border-bottom: 1px solid #dfe3e9;
+}
+
+.cell.head {
+  background: #e8ebef;
+}
+
+.cell.good {
+  background: #b7e1cd;
+}
+
+.cell.bad {
+  background: #f4c7c3;
+}
+
+.settings {
+  margin-top: 6px;
+  transition: opacity 150ms ease-out;
+}
+
+.is-off .settings {
+  opacity: 0.5;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  cursor: pointer;
+}
+
+.row-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+  cursor: default;
+}
+
+.row-label {
+  display: flex;
+  justify-content: space-between;
+}
+
+.row-label output {
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.switch {
+  appearance: none;
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  margin: 0;
+  border-radius: 10px;
+  background: var(--track);
+  cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+
+.switch::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--moon);
+  transition: transform 150ms ease-out, background-color 150ms ease-out;
+}
+
+.switch:checked {
+  background: var(--amber);
+}
+
+.switch:checked::before {
+  transform: translateX(14px);
+  background: var(--ink);
+}
+
+.slider {
+  appearance: none;
+  width: 100%;
+  height: 4px;
+  margin: 6px 0;
+  border-radius: 2px;
+  background: linear-gradient(to right, var(--amber) var(--fill, 50%), var(--track) var(--fill, 50%));
+  cursor: pointer;
+}
+
+.slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border: 3px solid var(--ink);
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 0 1px var(--amber);
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid #2e3750;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.link {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--amber);
+  font: inherit;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before {
+    transition: none !important;
+  }
+}

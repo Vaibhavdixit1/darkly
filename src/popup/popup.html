@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Darkly</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="header">
+    <h1 class="title">Darkly</h1>
+    <input class="switch" type="checkbox" role="switch" id="enabled" aria-label="Dark mode">
+  </header>
+
+  <div class="preview" aria-hidden="true">
+    <div class="paper paper-doc" data-app="docs">
+      <span class="line line-heading"></span>
+      <span class="line"></span>
+      <span class="line line-short"></span>
+      <span class="photo"><span class="sun"></span><span class="hill"></span></span>
+      <span class="line"></span>
+      <span class="line line-short"></span>
+    </div>
+    <div class="paper paper-sheet" data-app="sheets">
+      <div class="grid">
+        <span class="cell head"></span><span class="cell head"></span><span class="cell head"></span>
+        <span class="cell"></span><span class="cell good"></span><span class="cell"></span>
+        <span class="cell"></span><span class="cell"></span><span class="cell bad"></span>
+        <span class="cell"></span><span class="cell good"></span><span class="cell"></span>
+        <span class="cell"></span><span class="cell"></span><span class="cell"></span>
+      </div>
+    </div>
+  </div>
+
+  <main class="settings">
+    <label class="row" for="docs">
+      <span>Google Docs</span>
+      <input class="switch" type="checkbox" role="switch" id="docs">
+    </label>
+    <label class="row" for="sheets">
+      <span>Google Sheets</span>
+      <input class="switch" type="checkbox" role="switch" id="sheets">
+    </label>
+
+    <div class="row row-stacked">
+      <label class="row-label" for="darkness">
+        <span>Darkness</span>
+        <output id="darkness-value" for="darkness"></output>
+      </label>
+      <input class="slider" type="range" id="darkness" min="80" max="100" step="1">
+    </div>
+
+    <label class="row" for="keepMedia">
+      <span>Keep images in original colors</span>
+      <input class="switch" type="checkbox" role="switch" id="keepMedia">
+    </label>
+  </main>
+
+  <footer class="footer">
+    <span id="shortcut"></span>
+    <button class="link" type="button" id="change-shortcut">Change shortcut</button>
+  </footer>
+
+  <script src="../shared/settings.js"></script>
+  <script src="preview.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
