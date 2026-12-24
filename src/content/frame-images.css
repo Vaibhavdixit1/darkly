@@ -11,3 +11,13 @@
     filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
   }
 }
+
+@media screen {
+  html.darkly-inverted :is([role="menu"], [role="dialog"], [role="alertdialog"], [role="tooltip"], .darkly-flat) {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14) !important;
+  }
+
+  html.darkly-inverted :is(.modal-dialog-bg, [class*="scrim"]:not(:has(*))) {
+    filter: invert(1) !important;
+  }
+}

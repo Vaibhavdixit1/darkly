@@ -6,6 +6,7 @@
     const inverted = getComputedStyle(root).filter !== "none";
     return {
       darkly: "state",
+      inverted,
       restore: inverted && !root.classList.contains("darkly-raw-media"),
       restoreValue: root.style.getPropertyValue("--darkly-restore") || "1.25"
     };

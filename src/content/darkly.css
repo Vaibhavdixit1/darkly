@@ -9,6 +9,24 @@
     background-color: #fff !important;
   }
 
+  /* Inverted shadows glow white, so floating panels get a thin edge instead. */
+  html:not(.darkly-off):not(.darkly-native-dark) :is(
+    [role="menu"],
+    [role="dialog"],
+    [role="alertdialog"],
+    [role="tooltip"],
+    .goog-menu,
+    .modal-dialog,
+    .jfk-bubble
+  ) {
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.14) !important;
+  }
+
+  /* Dimming overlays are flipped back so they still darken the page behind dialogs. */
+  html:not(.darkly-off):not(.darkly-native-dark) :is(.modal-dialog-bg, [class*="scrim"]:not(:has(*))) {
+    filter: invert(1) !important;
+  }
+
   /* Photos and colored logos keep true colors; monochrome icons stay inverted. */
   html:not(.darkly-off):not(.darkly-raw-media):not(.darkly-native-dark) :is(
     img:not([src*="/googlematerialicons/"]):not([src*="/icons/material/"]),

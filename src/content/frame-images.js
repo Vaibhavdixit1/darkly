@@ -12,10 +12,12 @@
     for (let i = 0; i < window.frames.length; i++) window.frames[i].postMessage(state, "*");
   }
 
-  // Logos drawn from stylesheet sprites can't be matched by CSS alone.
+  // Sprite logos and blurred shadows come from stylesheets, so CSS selectors can't find them.
   function markLogos() {
     for (const el of document.querySelectorAll("span, div, a, i")) {
-      if (LOGO_SOURCES.test(getComputedStyle(el).backgroundImage)) el.classList.add("darkly-logo");
+      const style = getComputedStyle(el);
+      if (LOGO_SOURCES.test(style.backgroundImage)) el.classList.add("darkly-logo");
+      if (/\d+px \d+px [1-9]\d*px/.test(style.boxShadow)) el.classList.add("darkly-flat");
     }
   }
 
@@ -34,6 +36,7 @@
     } else if (data?.darkly === "state" && event.source === window.parent) {
       const first = !state;
       state = data;
+      root.classList.toggle("darkly-inverted", Boolean(data.inverted));
       root.classList.toggle("darkly-restore-media", data.restore);
       root.style.setProperty("--darkly-restore", data.restoreValue);
       relay();
