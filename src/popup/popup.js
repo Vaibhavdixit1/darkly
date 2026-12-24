@@ -30,6 +30,8 @@
   });
 
   render();
+  initSchedule(settings);
+  initFileToggle(settings);
 
   const commands = await chrome.commands.getAll();
   const shortcut = commands.find((c) => c.name === "toggle-darkly")?.shortcut;

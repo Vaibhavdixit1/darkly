@@ -12,6 +12,14 @@
   </header>
 
   <main class="settings">
+    <label class="row file-row" for="file" id="file-row" hidden>
+      <span class="file-text">
+        <span id="file-label">This document</span>
+        <span class="file-name" id="file-name"></span>
+      </span>
+      <input class="switch" type="checkbox" role="switch" id="file">
+    </label>
+
     <label class="row" for="docs">
       <span>Google Docs</span>
       <input class="switch" type="checkbox" role="switch" id="docs">
@@ -37,6 +45,20 @@
       <span>Keep images in original colors</span>
       <input class="switch" type="checkbox" role="switch" id="keepMedia">
     </label>
+
+    <fieldset class="row row-stacked schedule">
+      <legend class="schedule-title">Turn on</legend>
+      <div class="segmented">
+        <label><input type="radio" name="schedule" value="always"><span>Always</span></label>
+        <label><input type="radio" name="schedule" value="system"><span>Match system</span></label>
+        <label><input type="radio" name="schedule" value="custom"><span>Schedule</span></label>
+      </div>
+      <div class="times" id="schedule-times" hidden>
+        <label>From <input type="time" id="schedule-from"></label>
+        <label>to <input type="time" id="schedule-to"></label>
+      </div>
+      <p class="hint" id="schedule-hint" hidden></p>
+    </fieldset>
   </main>
 
   <footer class="footer">
@@ -45,6 +67,9 @@
   </footer>
 
   <script src="../shared/settings.js"></script>
+  <script src="../shared/schedule.js"></script>
+  <script src="file-toggle.js"></script>
+  <script src="schedule.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
