@@ -9,8 +9,21 @@
     background-color: #fff !important;
   }
 
-  html:not(.darkly-off):not(.darkly-raw-media):not(.darkly-native-dark) :is(img, video, svg image, [style*="googleusercontent.com"]),
-  html.darkly-native-dark:not(.darkly-off):not(.darkly-raw-media) .iY :is(img, video, svg image, [style*="googleusercontent.com"]) {
+  /* Photos and colored logos keep true colors; monochrome icons stay inverted. */
+  html:not(.darkly-off):not(.darkly-raw-media):not(.darkly-native-dark) :is(
+    img:not([src*="/googlematerialicons/"]):not([src*="/icons/material/"]),
+    video,
+    svg image,
+    [style*="googleusercontent.com"],
+    [style*="/productlogos/"],
+    [style*="/companion/icon_assets/"]
+  ),
+  html.darkly-native-dark:not(.darkly-off):not(.darkly-raw-media) .iY :is(
+    img:not([src*="/googlematerialicons/"]):not([src*="/icons/material/"]),
+    video,
+    svg image,
+    [style*="googleusercontent.com"]
+  ) {
     filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
   }
 }
