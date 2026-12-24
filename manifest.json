@@ -1,10 +1,12 @@
 {
   "manifest_version": 3,
-  "name": "Darkly - Dark mode for Google Docs & Sheets",
+  "name": "Darkly - Dark mode for Google Docs, Sheets & Gmail",
   "short_name": "Darkly",
   "version": "1.0.0",
-  "description": "Opens Google Docs and Google Sheets in dark mode, with adjustable darkness.",
-  "permissions": ["storage"],
+  "description": "Opens Google Docs, Google Sheets and Gmail in dark mode, with adjustable darkness.",
+  "permissions": [
+    "storage"
+  ],
   "background": {
     "service_worker": "src/background.js"
   },
@@ -29,15 +31,37 @@
         "https://docs.google.com/document/*",
         "https://docs.google.com/spreadsheets/*"
       ],
-      "css": ["src/content/darkly.css"],
-      "js": ["src/shared/settings.js", "src/content/darkly.js"],
+      "css": [
+        "src/content/darkly.css"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/content/darkly.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": false
+    },
+    {
+      "matches": [
+        "https://mail.google.com/*"
+      ],
+      "css": [
+        "src/content/darkly.css"
+      ],
+      "js": [
+        "src/shared/settings.js",
+        "src/content/gmail-theme.js",
+        "src/content/darkly.js"
+      ],
       "run_at": "document_start",
       "all_frames": false
     }
   ],
   "commands": {
     "toggle-darkly": {
-      "suggested_key": { "default": "Alt+Shift+D" },
+      "suggested_key": {
+        "default": "Alt+Shift+D"
+      },
       "description": "Turn dark mode on or off"
     }
   }

@@ -1,11 +1,16 @@
 /* On by default so pages never flash white; darkly.js adds .darkly-off when disabled. */
 @media screen {
-  html:not(.darkly-off) {
+  html:not(.darkly-off):not(.darkly-native-dark),
+  html.darkly-native-dark:not(.darkly-off) .iY {
     filter: invert(var(--darkly-level, 0.9)) hue-rotate(180deg) !important;
+  }
+
+  html:not(.darkly-off):not(.darkly-native-dark) {
     background-color: #fff !important;
   }
 
-  html:not(.darkly-off):not(.darkly-raw-media) :is(img, video, svg image, [style*="googleusercontent.com"]) {
+  html:not(.darkly-off):not(.darkly-raw-media):not(.darkly-native-dark) :is(img, video, svg image, [style*="googleusercontent.com"]),
+  html.darkly-native-dark:not(.darkly-off):not(.darkly-raw-media) .iY :is(img, video, svg image, [style*="googleusercontent.com"]) {
     filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
   }
 }

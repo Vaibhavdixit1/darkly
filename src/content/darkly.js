@@ -1,5 +1,10 @@
 (() => {
-  const app = location.pathname.startsWith("/spreadsheets") ? "sheets" : "docs";
+  function detectApp() {
+    if (location.hostname === "mail.google.com") return "gmail";
+    return location.pathname.startsWith("/spreadsheets") ? "sheets" : "docs";
+  }
+
+  const app = detectApp();
   const root = document.documentElement;
 
   function apply(settings) {
