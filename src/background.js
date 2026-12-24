@@ -25,6 +25,11 @@ chrome.commands.onCommand.addListener(async (command) => {
   await chrome.storage.sync.set({ enabled: !enabled });
 });
 
+chrome.runtime.onMessage.addListener((message) => {
+  const unpacked = !("update_url" in chrome.runtime.getManifest());
+  if (message?.type === "dev-reload" && unpacked) chrome.runtime.reload();
+});
+
 chrome.storage.onChanged.addListener((changes, area) => {
   if (area === "sync" && changes.enabled) updateBadge(changes.enabled.newValue);
 });

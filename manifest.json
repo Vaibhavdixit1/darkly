@@ -37,7 +37,8 @@
       "js": [
         "src/shared/settings.js",
         "src/content/darkly.js",
-        "src/content/frame-bridge.js"
+        "src/content/frame-bridge.js",
+        "src/content/dev-reload.js"
       ],
       "run_at": "document_start",
       "all_frames": false
@@ -53,7 +54,8 @@
         "src/shared/settings.js",
         "src/content/gmail-theme.js",
         "src/content/darkly.js",
-        "src/content/frame-bridge.js"
+        "src/content/frame-bridge.js",
+        "src/content/dev-reload.js"
       ],
       "run_at": "document_start",
       "all_frames": false
