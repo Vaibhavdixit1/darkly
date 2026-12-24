@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Darkly - Dark mode for Google Docs & Sheets",
+  "short_name": "Darkly",
+  "version": "1.0.0",
+  "description": "Opens Google Docs and Google Sheets in dark mode, with adjustable darkness.",
+  "permissions": ["storage"],
+  "background": {
+    "service_worker": "src/background.js"
+  },
+  "action": {
+    "default_title": "Darkly",
+    "default_popup": "src/popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://docs.google.com/document/*",
+        "https://docs.google.com/spreadsheets/*"
+      ],
+      "css": ["src/content/darkly.css"],
+      "js": ["src/shared/settings.js", "src/content/darkly.js"],
+      "run_at": "document_start",
+      "all_frames": false
+    }
+  ],
+  "commands": {
+    "toggle-darkly": {
+      "suggested_key": { "default": "Alt+Shift+D" },
+      "description": "Turn dark mode on or off"
+    }
+  }
+}
