@@ -1,0 +1,11 @@
+/* On by default so pages never flash white; darkly.js adds .darkly-off when disabled. */
+@media screen {
+  html:not(.darkly-off) {
+    filter: invert(var(--darkly-level, 0.9)) hue-rotate(180deg) !important;
+    background-color: #fff !important;
+  }
+
+  html:not(.darkly-off):not(.darkly-raw-media) :is(img, video, svg image, [style*="googleusercontent.com"]) {
+    filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
+  }
+}
