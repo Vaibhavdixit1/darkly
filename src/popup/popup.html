@@ -11,26 +11,6 @@
     <input class="switch" type="checkbox" role="switch" id="enabled" aria-label="Dark mode">
   </header>
 
-  <div class="preview" aria-hidden="true">
-    <div class="paper paper-doc" data-app="docs">
-      <span class="line line-heading"></span>
-      <span class="line"></span>
-      <span class="line line-short"></span>
-      <span class="photo"><span class="sun"></span><span class="hill"></span></span>
-      <span class="line"></span>
-      <span class="line line-short"></span>
-    </div>
-    <div class="paper paper-sheet" data-app="sheets">
-      <div class="grid">
-        <span class="cell head"></span><span class="cell head"></span><span class="cell head"></span>
-        <span class="cell"></span><span class="cell good"></span><span class="cell"></span>
-        <span class="cell"></span><span class="cell"></span><span class="cell bad"></span>
-        <span class="cell"></span><span class="cell good"></span><span class="cell"></span>
-        <span class="cell"></span><span class="cell"></span><span class="cell"></span>
-      </div>
-    </div>
-  </div>
-
   <main class="settings">
     <label class="row" for="docs">
       <span>Google Docs</span>
@@ -39,6 +19,10 @@
     <label class="row" for="sheets">
       <span>Google Sheets</span>
       <input class="switch" type="checkbox" role="switch" id="sheets">
+    </label>
+    <label class="row" for="gmail">
+      <span>Gmail</span>
+      <input class="switch" type="checkbox" role="switch" id="gmail">
     </label>
 
     <div class="row row-stacked">
@@ -61,7 +45,6 @@
   </footer>
 
   <script src="../shared/settings.js"></script>
-  <script src="preview.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>

@@ -1,6 +1,5 @@
 :root {
   --ink: #1b2130;
-  --ink-raised: #232a3c;
   --track: #3a4360;
   --moon: #ece8de;
   --muted: #98a1b3;
@@ -25,7 +24,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
 }
 
 .title {
@@ -35,111 +34,7 @@ body {
   letter-spacing: -0.01em;
 }
 
-.preview {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 12px;
-  background: var(--ink-raised);
-}
-
-.paper {
-  height: 92px;
-  padding: 9px;
-  border-radius: 5px;
-  background: #fff;
-  overflow: hidden;
-}
-
-.ready .paper,
-.ready .photo {
-  transition: filter 180ms ease-out;
-}
-
-.paper.is-dark {
-  filter: invert(var(--level)) hue-rotate(180deg);
-}
-
-.keep-media .paper.is-dark .photo {
-  filter: invert(1) contrast(var(--restore)) hue-rotate(180deg);
-}
-
-.line {
-  display: block;
-  height: 4px;
-  margin-bottom: 5px;
-  border-radius: 2px;
-  background: #d3d8e0;
-}
-
-.line-heading {
-  width: 62%;
-  height: 6px;
-  background: #3c4350;
-}
-
-.line-short {
-  width: 70%;
-}
-
-.photo {
-  position: relative;
-  display: block;
-  height: 24px;
-  margin-bottom: 6px;
-  border-radius: 3px;
-  overflow: hidden;
-  background: linear-gradient(#7cc4ef, #fde2a6);
-}
-
-.sun {
-  position: absolute;
-  top: 5px;
-  left: 14px;
-  width: 9px;
-  height: 9px;
-  border-radius: 50%;
-  background: #f59e2e;
-}
-
-.hill {
-  position: absolute;
-  right: -10px;
-  bottom: -14px;
-  left: -10px;
-  height: 24px;
-  border-radius: 50%;
-  background: #3f9c5c;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #dfe3e9;
-  border-left: 1px solid #dfe3e9;
-}
-
-.cell {
-  height: 14px;
-  border-right: 1px solid #dfe3e9;
-  border-bottom: 1px solid #dfe3e9;
-}
-
-.cell.head {
-  background: #e8ebef;
-}
-
-.cell.good {
-  background: #b7e1cd;
-}
-
-.cell.bad {
-  background: #f4c7c3;
-}
-
 .settings {
-  margin-top: 6px;
   transition: opacity 150ms ease-out;
 }
 

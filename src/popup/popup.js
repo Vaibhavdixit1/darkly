@@ -9,10 +9,9 @@
     document.body.classList.toggle("is-off", !settings.enabled);
     sliderValue.textContent = `${settings.darkness}%`;
     slider.style.setProperty("--fill", `${((settings.darkness - DARKLY_MIN_DARKNESS) / range) * 100}%`);
-    renderPreview(settings);
   }
 
-  for (const key of ["enabled", "docs", "sheets", "keepMedia"]) {
+  for (const key of ["enabled", "docs", "sheets", "gmail", "keepMedia"]) {
     const input = document.getElementById(key);
     input.checked = settings[key];
     input.addEventListener("change", () => {
@@ -31,7 +30,6 @@
   });
 
   render();
-  requestAnimationFrame(() => document.body.classList.add("ready"));
 
   const commands = await chrome.commands.getAll();
   const shortcut = commands.find((c) => c.name === "toggle-darkly")?.shortcut;

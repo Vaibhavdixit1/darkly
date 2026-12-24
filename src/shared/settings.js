@@ -2,6 +2,7 @@ const DARKLY_DEFAULTS = {
   enabled: true,
   docs: true,
   sheets: true,
+  gmail: true,
   darkness: 90,
   keepMedia: true
 };
