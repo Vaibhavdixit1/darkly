@@ -5,7 +5,8 @@
     svg image,
     [style*="googleusercontent.com"],
     [style*="/productlogos/"],
-    [style*="/companion/icon_assets/"]
+    [style*="/companion/icon_assets/"],
+    .darkly-logo
   ) {
     filter: invert(1) contrast(var(--darkly-restore, 1.25)) hue-rotate(180deg) !important;
   }
